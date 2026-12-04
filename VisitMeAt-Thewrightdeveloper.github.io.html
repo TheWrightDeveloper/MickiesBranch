@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#21120f">
+<meta name="description" content="A birthday letter across the miles, made with love.">
+<title>Somewhere Between Fate &amp; Forever — A Birthday Letter</title>
+<style>
+:root {
+  color-scheme: dark;
+  --ink: #382116;
+  --paper: #ead5a8;
+  --paper2: #f4e7c9;
+  --gold: #b18345;
+  --wine: #6f1725;
+  --motion-duration: 8s;
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body {
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  margin: 0;
+  min-height: 100vh;
+  padding: 34px 16px 60px;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at top, #7a4f38 0%, #291914 50%, #100b0a 100%);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+/* Quiet candlelit atmosphere behind the letter. */
+.ambient-dust {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.dust {
+  position: absolute;
+  bottom: -12px;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #f5d69a;
+  opacity: 0;
+  box-shadow: 0 0 9px 2px #e9bd70;
+  animation: drift var(--duration) linear var(--delay) infinite;
+}
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0) scale(.65); opacity: 0; }
+  12% { opacity: var(--opacity); }
+  85% { opacity: calc(var(--opacity) * .65); }
+  100% { transform: translate3d(var(--drift), -110vh, 0) scale(1.15); opacity: 0; }
+}
+
+.ambient {
+  max-width: 900px;
+  margin: 0 auto 26px;
+  text-align: center;
+  color: #e6c99b;
+}
+.kicker {
+  font: 11px/1.5 system-ui, sans-serif;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: #d6b47e;
+}
+h1 {
+  margin: 10px 0 8px;
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 400;
+  font-style: italic;
+  text-shadow: 0 2px 10px #0008;
+}
+.sub {
+  margin: 0;
+  color: #d8bd95;
+  font-size: 14px;
+  letter-spacing: .08em;
+}
+
+.scroll-float {
+  position: relative;
+  max-width: 820px;
+  margin: 0 auto;
+  animation: floatScroll var(--motion-duration) ease-in-out infinite;
+  transform-origin: center center;
+}
+@keyframes floatScroll {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.scroll {
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 64px);
+  overflow: visible;
+  background:
+    repeating-linear-gradient(0deg, #00000005 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 20% 15%, #fff5d6aa, transparent 45%),
+    linear-gradient(105deg, var(--paper), var(--paper2) 48%, #dfc18c);
+  border: 1px solid #a77942;
+  border-radius: 8px 8px 14px 14px;
+  box-shadow: 0 25px 70px #0009, inset 0 0 45px #94632b44;
+  transform: perspective(1800px) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg));
+  transform-style: preserve-3d;
+  transition: transform .15s ease-out, box-shadow .2s ease-out;
+  will-change: transform;
+}
+
+/* Fine inner frame: an understated, pressed-in ornamental edge. */
+.scroll::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #9d7546;
+  border-radius: 5px;
+  opacity: .43;
+  pointer-events: none;
+  box-shadow: inset 0 0 16px #94632b22, 0 0 0 1px #fff4d055;
+}
+.scroll::after {
+  content: "❧   ✦   ❧";
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  color: #9c672c;
+  font-size: 13px;
+  letter-spacing: .45em;
+  opacity: .6;
+  pointer-events: none;
+}
+.scroll-content {
+  position: relative;
+  z-index: 1;
+  transition: opacity .8s ease, filter .8s ease, transform .8s ease;
+}
+.scroll[data-open="false"] .scroll-content {
+  opacity: .08;
+  filter: blur(3px);
+  transform: scale(.99);
+  user-select: none;
+}
+.scroll[data-open="true"] .scroll-content {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+.ornament {
+  margin: 12px 0;
+  color: var(--gold);
+  font-size: 25px;
+  letter-spacing: .3em;
+  text-align: center;
+}
+.salutation {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: clamp(24px, 4vw, 34px);
+  font-style: italic;
+  font-weight: 400;
+}
+.date {
+  margin-bottom: 28px;
+  color: #8a6038;
+  text-align: center;
+  font: 11px system-ui, sans-serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.letter {
+  font-size: clamp(16px, 2.1vw, 18px);
+  line-height: 1.82;
+}
+.letter p { margin: 0 0 17px; }
+.letter p:first-child:first-letter {
+  float: left;
+  padding: 5px 7px 0 0;
+  color: #7c3d2b;
+  font-size: 2.5em;
+  line-height: .9;
+}
+.signature {
+  margin: 28px 4px 0;
+  text-align: right;
+  font-size: clamp(23px, 4vw, 32px);
+  font-style: italic;
+}
+.seal-mark {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  margin: 24px auto 4px;
+  place-items: center;
+  border: 3px double #9c5b46;
+  border-radius: 50%;
+  color: #e8c99c;
+  background: radial-gradient(circle at 35% 30%, #a94149, #681522 65%, #3c0b13);
+  box-shadow: 0 4px 10px #5a301c66, inset 0 2px 6px #f7c5a355;
+  font-size: 30px;
+}
+.motto {
+  max-width: 580px;
+  margin: 34px auto 12px;
+  color: #6d4028;
+  text-align: center;
+  font-size: 18px;
+  font-style: italic;
+}
+
+/* The seal is the invitation to open the letter. */
+.seal-gate {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 30px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #4b281cdd, #29150fe8);
+  color: #f4dfbd;
+  text-align: center;
+  transition: opacity .75s ease, visibility .75s ease;
+}
+.scroll[data-open="true"] .seal-gate {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.seal-gate p {
+  max-width: 330px;
+  margin: 0;
+  color: #e5cba4;
+  font-size: 16px;
+  line-height: 1.6;
+  font-style: italic;
+}
+.seal-button {
+  display: grid;
+  width: 104px;
+  height: 104px;
+  place-items: center;
+  border: 4px double #d3a36b;
+  border-radius: 50%;
+  color: #f4d8ae;
+  background: radial-gradient(circle at 34% 28%, #b64d55, #781b2b 62%, #3e0b15);
+  box-shadow: 0 9px 24px #0008, inset 0 3px 9px #f7c5a355, 0 0 0 7px #c59b6330;
+  cursor: pointer;
+  font: 42px Georgia, serif;
+  transition: transform .25s ease, filter .25s ease, box-shadow .25s ease;
+}
+.seal-button:hover, .seal-button:focus-visible {
+  transform: scale(1.07) rotate(-5deg);
+  filter: brightness(1.12);
+  box-shadow: 0 12px 30px #0009, inset 0 3px 9px #f7c5a355, 0 0 0 10px #c59b6338;
+}
+.seal-button:focus-visible, button:focus-visible { outline: 2px solid #f4d8ae; outline-offset: 5px; }
+.seal-caption {
+  color: #d6b47e;
+  font: 10px system-ui, sans-serif;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 26px auto 0;
+}
+.action-button {
+  padding: 12px 18px;
+  border: 1px solid #c49b62;
+  border-radius: 30px;
+  color: #f3dfbd;
+  background: #4a211d;
+  cursor: pointer;
+  font: 13px system-ui, sans-serif;
+  letter-spacing: .04em;
+  transition: background .2s ease, transform .2s ease;
+}
+.action-button:hover { background: #6b2d2b; transform: translateY(-1px); }
+.note {
+  max-width: 700px;
+  margin: 16px auto 0;
+  color: #d6bd9d;
+  text-align: center;
+  font: 12px/1.6 system-ui, sans-serif;
+}
+
+@media (max-width: 600px) {
+  body { padding: 24px 12px 42px; }
+  .scroll { padding: 34px 25px; }
+  .scroll::before { inset: 8px; }
+}
+@media (hover: none), (pointer: coarse) {
+  .scroll { transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .scroll { transform: none !important; }
+}
+@media print {
+  @page { margin: 16mm; }
+  body { padding: 0; color: #382116; background: white; }
+  .ambient-dust, .ambient, .controls, .note, .seal-gate { display: none !important; }
+  .scroll-float { animation: none; }
+  .scroll {
+    max-width: none;
+    border: 1px solid #a77942;
+    box-shadow: none;
+    transform: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .scroll::before { display: block; }
+  .scroll-content { opacity: 1 !important; filter: none !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="ambient-dust" aria-hidden="true">
+  <span class="dust" style="--x:8%;--size:3px;--duration:17s;--delay:-8s;--opacity:.55;--drift:24px"></span>
+  <span class="dust" style="--x:19%;--size:2px;--duration:21s;--delay:-14s;--opacity:.4;--drift:-18px"></span>
+  <span class="dust" style="--x:34%;--size:3px;--duration:19s;--delay:-4s;--opacity:.5;--drift:30px"></span>
+  <span class="dust" style="--x:51%;--size:2px;--duration:23s;--delay:-17s;--opacity:.45;--drift:-22px"></span>
+  <span class="dust" style="--x:68%;--size:3px;--duration:18s;--delay:-10s;--opacity:.5;--drift:16px"></span>
+  <span class="dust" style="--x:82%;--size:2px;--duration:22s;--delay:-6s;--opacity:.45;--drift:-28px"></span>
+  <span class="dust" style="--x:94%;--size:3px;--duration:20s;--delay:-13s;--opacity:.55;--drift:20px"></span>
+</div>
+
+<header class="ambient">
+  <div class="kicker">A letter across the miles</div>
+  <h1>Somewhere Between Fate &amp; Forever</h1>
+  <p class="sub">From California to Connecticut · With love</p>
+</header>
+
+<div class="scroll-float">
+  <main class="scroll" data-open="false" aria-label="A birthday letter">
+    <div class="seal-gate" id="sealGate">
+      <div class="seal-caption">A little something I've built, sealed with love. Opening new places of my heart for you.</div>
+      <button class="seal-button" id="openLetter" type="button" aria-label="Break the wax seal and open the letter">♡</button>
+      <p>Some things are worth slowing down for.<br>Break the seal to read your letter.</p>
+    </div>
+
+    <div class="scroll-content" id="letterContent" inert>
+      <div class="ornament">❧ ✦ ❧</div>
+      <h2 class="salutation">To My Beautiful Crybaby,</h2>
+      <div class="date">A birthday letter, written from the heart</div>
+      <article class="letter" id="letterText">
+        <p>Happy Birthday, beautiful.</p>
+        <p>If someone had told me in March that I would be writing a letter like this to you, I probably wouldn't have believed them. When we first met, I wasn't looking for love. I wasn't even sure I wanted to let anyone close to me again. I had made up my mind to focus on my children, my work, and building a future on my own.</p>
+        <p>And then you kept showing up.</p>
+        <p>I'll admit, I didn't make it easy at first. I had my walls up, my reservations, and plenty of reasons to keep my distance. But somewhere between our conversations, your persistence, your affection, and all the thoughtful little things you did, I started to see you for who you really are. I didn't fall for an idea or a promise. I got to know you, and my feelings grew from there.</p>
+        <p>You came into my life during a chapter when I was still trying to find my footing again. After everything my health put me through, even ordinary days could feel heavy. I was learning how to live in a new way and wasn't sure what I wanted the next chapters to look like. Your presence didn't magically fix everything, but it gave me moments to look forward to: our conversations, your messages, the laughter, and the feeling that someone genuinely wanted to know how my day was going.</p>
+        <p>That mattered more than I can easily put into words.</p>
+        <p>You've shown me care, patience, support, and consideration in ways I hadn't experienced before. Even with an entire country between us, you've found ways to make me feel close to you. You notice things. You make an effort. You show me that you want to be part of my world, and I hope you know that I notice those things too.</p>
+        <p>I know neither of us is perfect. I wouldn't want a pretend, flawless version of you anyway. I want the real you: your big heart, your tenderness, your humor, your determination, and yes, those moments when my favorite crybaby gets a little teary. All of it is part of the person I've come to care about.</p>
+        <p>I also don't take lightly that you've chosen to build something exclusive with me, especially when it's different from what you once imagined for yourself. I respect that choice, and I want my actions to show you that your trust is safe with me. I don't need either of us to have a perfect past. What matters is the honesty, care, and commitment we choose to bring into the future.</p>
+        <p>For a long time, I thought my life would be about handling everything myself: raising my children, working hard, and building something that would give them a better future. Those things still matter deeply to me. But now, when I picture the years ahead, I find myself imagining possibilities I once would've dismissed: closing the distance between California and Connecticut (Big C's Cuzz!), sharing ordinary days instead of counting miles, building a home, and maybe evem having family together. I can even imagine marriage, which is not something I expected to say again.</p>
+        <p>I'm not pretending the road will always be easy, and I don't want to rush the future or make promises that only time can prove. I simply want you to know that I can see the possibility of those things with you. I want to keep learning you, supporting your dreams, celebrating your wins, being there on the hard days, and making memories that belong to us.</p>
+        <p>On your birthday, I hope you feel how valued you are. I hope this next year brings you peace, laughter, growth, adventure, and the kind of love that feels steady and safe. You deserve to be appreciated not just for what you do for someone, but for who you are.</p>
+        <p>Thank you for being persistent when I was guarded. Thank you for giving me a reason to look forward to a message, a call, and another day. Thank you for choosing to know me, and for letting me get to know you.</p>
+        <p>Out of all the ways our lives could have gone, somehow our paths crossed in a place neither of us expected. I didn't know what you would come to mean to me when we first started talking. I'm grateful I stayed long enough to find out.</p>
+        <p><strong>I'm so glad you exist. I'm so glad our paths crossed. And I'm so glad I get to call you mine.</strong></p>
+      </article>
+      <div class="ornament">♡ ❧ ♡</div>
+      <div class="signature">Happy Birthday, my love.<br>With all my heart.</div>
+      <div class="seal-mark" aria-label="A heart wax seal">♡</div>
+      <div class="motto">“Some chapters are never planned.<br>They're simply meant to be written.”</div>
+    </div>
+  </main>
+</div>
+
+<div class="controls">
+  <button class="action-button" id="printLetter" type="button">Print / Save as PDF</button>
+  <button class="action-button" id="copyLetter" type="button">Copy the letter</button>
+  <button class="action-button" id="reopenLetter" type="button">Replay the reveal</button>
+</div>
+<p class="note"> Yeah, with a Software Engineer normal cards just don't cut it. If you're seeing this and not the letter, open the seal to reveal my damn letter. I even made you special buttons to print or save it as a PDF
+	&#128536;
+.</p>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const scroll = document.querySelector('.scroll');
+  const openButton = document.getElementById('openLetter');
+  const reopenButton = document.getElementById('reopenLetter');
+  const content = document.getElementById('letterContent');
+  const copyButton = document.getElementById('copyLetter');
+  const printButton = document.getElementById('printLetter');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  const openLetter = () => {
+    scroll.dataset.open = 'true';
+    content.inert = false;
+  };
+
+  const closeLetter = () => {
+    scroll.dataset.open = 'false';
+    content.inert = true;
+  };
+
+  openButton.addEventListener('click', openLetter);
+  reopenButton.addEventListener('click', () => {
+    closeLetter();
+    window.setTimeout(openLetter, reduceMotion.matches ? 0 : 850);
+    openButton.focus();
+  });
+
+  // Pointer tilt is deliberately separate from the outer floating wrapper,
+  // so the two transforms never overwrite one another.
+  if (finePointer.matches && !reduceMotion.matches) {
+    document.addEventListener('pointermove', (event) => {
+      const x = ((event.clientX / window.innerWidth) - 0.5) * 8;
+      const y = ((event.clientY / window.innerHeight) - 0.5) * -6;
+      scroll.style.setProperty('--tilt-x', `${x}deg`);
+      scroll.style.setProperty('--tilt-y', `${y}deg`);
+    });
+
+    document.addEventListener('pointerleave', () => {
+      scroll.style.setProperty('--tilt-x', '0deg');
+      scroll.style.setProperty('--tilt-y', '0deg');
+    });
+  }
+
+  printButton.addEventListener('click', () => window.print());
+
+  copyButton.addEventListener('click', async () => {
+    const text = `${document.querySelector('.salutation').innerText}\n\n${document.getElementById('letterText').innerText}\n\n${document.querySelector('.signature').innerText}\n\n${document.querySelector('.motto').innerText}`;
+    const originalLabel = copyButton.textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      copyButton.textContent = 'Letter copied!';
+    } catch (error) {
+      copyButton.textContent = 'Copy unavailable';
+    }
+    window.setTimeout(() => { copyButton.textContent = originalLabel; }, 2200);
+  });
+});
+</script>
+</body>
+</html>
